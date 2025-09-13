@@ -1,0 +1,39 @@
+// Calcula el promedio de un array de scores
+function getAverage(scores) {
+  let sum = 0;
+  for (const score of scores) {
+    sum += score;
+  }
+  return sum / scores.length;
+}
+
+// Obtiene la letra de calificación según el puntaje
+function getGrade(score) {
+  if (score === 100) {
+    return "A++";
+  } else if (score >= 90) {
+    return "A";
+  } else if (score >= 80) {
+    return "B";
+  } else if (score >= 70) {
+    return "C";
+  } else if (score >= 60) {
+    return "D";
+  } else {
+    return "F";
+  }
+}
+
+// Determina si el estudiante tiene una calificación aprobatoria
+function hasPassingGrade(score) {
+  return getGrade(score) !== "F";
+}
+
+// Genera un mensaje completo para el estudiante
+function studentMsg(totalScores, studentScore) {
+  let average = getAverage(totalScores);
+  let grade = getGrade(studentScore);
+  let status = hasPassingGrade(studentScore) ? "passed" : "failed";
+
+  return `Class average: ${average}. Your grade: ${grade}. You ${status} the course.`;
+}
